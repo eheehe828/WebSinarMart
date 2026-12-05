@@ -1,0 +1,220 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Marigold: warna "sinar" khas Sinar Mart */
+    --color-brand-50: #fff9eb;
+    --color-brand-100: #fef0c7;
+    --color-brand-200: #fde08a;
+    --color-brand-300: #fbcb4d;
+    --color-brand-400: #f9b51e;
+    --color-brand-500: #f39c0a;
+    --color-brand-600: #d97c05;
+    --color-brand-700: #b45c08;
+    --color-brand-800: #92470e;
+    --color-brand-900: #783b0f;
+    --color-brand-950: #451d03;
+
+    /* Hijau pasar: warna struktur dan kepercayaan */
+    --color-forest-50: #eef7f2;
+    --color-forest-100: #d6ecdf;
+    --color-forest-200: #b0d9c2;
+    --color-forest-300: #7fbe9e;
+    --color-forest-400: #4e9d78;
+    --color-forest-500: #2f8060;
+    --color-forest-600: #20664d;
+    --color-forest-700: #1a5240;
+    --color-forest-800: #163f33;
+    --color-forest-900: #14352b;
+    --color-forest-950: #0b211a;
+}
+
+@layer base {
+    body {
+        @apply bg-[#f6f3ea] text-slate-800 antialiased;
+        background-image:
+            radial-gradient(circle at 12% -8%, rgb(249 181 30 / 0.14), transparent 34rem),
+            radial-gradient(circle at 100% 8%, rgb(20 53 43 / 0.07), transparent 30rem),
+            radial-gradient(rgb(20 53 43 / 0.055) 1px, transparent 1px);
+        background-size: auto, auto, 22px 22px;
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        @apply bg-brand-200 text-brand-950;
+    }
+
+    input[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    h1, h2, h3 {
+        letter-spacing: -0.015em;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+@utility alert {
+    @apply flex items-start gap-3 rounded-xl border px-4 py-3 text-sm;
+}
+
+@layer components {
+    .card {
+        @apply rounded-2xl border border-stone-200/90 bg-white/95 shadow-[0_18px_40px_-32px_rgb(20_53_43_/_0.45)] backdrop-blur-[2px];
+    }
+
+    .card-body {
+        @apply p-5 sm:p-6;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-semibold text-stone-700;
+    }
+
+    .input {
+        @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-stone-100;
+    }
+
+    .btn-primary {
+        @apply btn bg-forest-900 text-white shadow-sm hover:bg-forest-950 focus:ring-forest-900/20;
+    }
+
+    .btn-secondary {
+        @apply btn border border-stone-300 bg-white text-stone-700 hover:border-brand-300 hover:bg-brand-50 focus:ring-brand-500/20;
+    }
+
+    .btn-danger {
+        @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500/20;
+    }
+
+    .btn-ghost {
+        @apply btn text-stone-600 hover:bg-stone-100 hover:text-stone-900;
+    }
+
+    .btn-sm {
+        @apply rounded-lg px-3 py-1.5 text-xs;
+    }
+
+    .badge-green {
+        @apply badge bg-emerald-100 text-emerald-700;
+    }
+
+    .badge-amber {
+        @apply badge bg-brand-100 text-brand-800;
+    }
+
+    .badge-red {
+        @apply badge bg-rose-100 text-rose-700;
+    }
+
+    .badge-slate {
+        @apply badge bg-stone-100 text-stone-600;
+    }
+
+    .badge-blue {
+        @apply badge bg-sky-100 text-sky-700;
+    }
+
+    .th {
+        @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500;
+    }
+
+    .td {
+        @apply px-4 py-3 text-sm text-stone-700;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-forest-100/70 transition hover:bg-white/10 hover:text-white;
+    }
+
+    .nav-link-active {
+        @apply bg-white/10 text-white;
+        box-shadow: inset 3px 0 0 var(--color-brand-400);
+    }
+
+    .stat-value {
+        @apply text-2xl font-bold tracking-tight text-forest-950;
+    }
+
+    .alert-success {
+        @apply alert border-emerald-200 bg-emerald-50 text-emerald-800;
+    }
+
+    .alert-error {
+        @apply alert border-rose-200 bg-rose-50 text-rose-800;
+    }
+
+    .alert-warning {
+        @apply alert border-amber-200 bg-amber-50 text-amber-800;
+    }
+
+    .alert-info {
+        @apply alert border-sky-200 bg-sky-50 text-sky-800;
+    }
+
+    .eyebrow {
+        @apply text-[10px] font-bold uppercase tracking-[0.22em] text-brand-700;
+    }
+
+    .section-title {
+        @apply text-base font-bold text-forest-950;
+    }
+
+    .sun-grid {
+        background-image:
+            radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+        background-size: 16px 16px;
+    }
+}
+
+@media print {
+    .no-print,
+    aside,
+    header,
+    footer {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    .print-area,
+    .struk-card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .struk-card {
+        width: 80mm;
+        max-width: 80mm;
+        margin: 0 auto;
+        padding: 0 !important;
+    }
+
+    @page {
+        margin: 8mm;
+    }
+}
