@@ -17,12 +17,12 @@
                 </div>
                 <div class="relative mt-4">
                     <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400"><x-icon name="search" class="h-5 w-5" /></span>
-                    <input id="inputCari" type="text" autocomplete="off" autofocus placeholder="Scan barcode atau ketik nama barang... (Enter untuk tambah)"
+                    <input id="inputCari" type="text" autocomplete="off" autofocus placeholder="Scan barcode atau ketik nama barang... (Enter untuk mencari)"
                            class="input py-3 pl-11 pr-28 text-base">
                     <button type="button" onclick="cariBarang()" class="btn-primary btn-sm absolute inset-y-1.5 right-1.5">Cari</button>
                     <div id="hasilCari" class="absolute left-0 right-0 top-full z-20 mt-2 hidden max-h-80 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl"></div>
                 </div>
-                <p class="mt-2 text-xs text-slate-500">Tips: scanner barcode akan otomatis menekan Enter. Gunakan tombol produk di bawah untuk menambah cepat.</p>
+                <p class="mt-2 text-xs text-slate-500">Tips: ketik nama/kode atau scan barcode, lalu tekan Enter untuk mencari. Klik hasil yang muncul untuk menambahkannya ke keranjang.</p>
             </div>
 
             <div class="card">
@@ -351,10 +351,6 @@
                 <p class="shrink-0 text-sm font-bold text-brand-700">${fmt(item.harga_jual)}</p>
             </button>`).join('');
         box.classList.remove('hidden');
-
-        if (hasilTerakhir.length === 1) {
-            tambahDariHasil(0);
-        }
     }
 
     document.getElementById('inputCari').addEventListener('input', function () {
@@ -364,7 +360,7 @@
     document.getElementById('inputCari').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
             e.preventDefault();
-            if (hasilTerakhir.length >= 1) tambahDariHasil(0); else cariBarang();
+            cariBarang();
         }
         if (e.key === 'Escape') document.getElementById('hasilCari').classList.add('hidden');
     });
